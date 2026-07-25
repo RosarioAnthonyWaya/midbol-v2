@@ -1,0 +1,55 @@
+title: "Midbol Care"
+tagline: "The secure care management platform for health and social care"
+description: >-
+  Midbol Care is a secure, cloud-based care management software and care operations
+  platform built for domiciliary care, residential and nursing homes, supported living,
+  children's services and local authorities across the UK.
+url: "https://www.midbolcare.com"
+baseurl: ""
+
+logo: /assets/images/logo/icon-512.png
+lang: en_GB
+
+# --- Organisation identity (used by jekyll-seo-tag for JSON-LD) ---
+# Note: deliberately no top-level `author` key. jekyll-seo-tag falls back to
+# author.name for twitter:creator when no author.twitter is set, which would
+# render an invalid handle (spaces aren't valid in a Twitter/X handle) — and
+# it would mark BYBL as a schema.org Person rather than an Organization.
+# BYBL's org identity is carried via `title` + `social` below instead, which
+# jekyll-seo-tag surfaces correctly as the JSON-LD `publisher` (Organization).
+social:
+  name: "Midbol Care"
+  links:
+    - "https://www.linkedin.com/company/midbolcare"
+
+twitter:
+  username: midbolcare
+  card: summary_large_image
+
+# --- Plugins ---
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# jekyll-sitemap: exclude utility/legal pages that don't need indexing priority
+# (kept in sitemap by default; change_frequency/priority not supported by the
+# plugin itself, so search engines are left to infer it — this is intentional,
+# not an omission)
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - node_modules
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+      image: "/assets/images/logo/social-share.png"

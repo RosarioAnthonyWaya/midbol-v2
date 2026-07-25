@@ -1,0 +1,30 @@
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Midbol Care home">
+      <img src="{{ '/assets/images/logo/logo-primary.png' | relative_url }}" alt="Midbol Care" class="brand-logo-img">
+    </a>
+
+    <nav class="nav-simple" aria-label="Main navigation">
+      {% for item in site.data.nav %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+    </nav>
+
+    <div class="header-actions">
+      <a href="#" class="login-link">Log in</a>
+      <a href="{{ '/book-demo/' | relative_url }}" class="btn btn-ghost">Book a Demo</a>
+      <a href="{{ '/platform/' | relative_url }}" class="btn btn-primary">See the Platform</a>
+    </div>
+
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" aria-hidden="true">
+    {% for item in site.data.nav %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endfor %}
+    <a href="{{ '/faq/' | relative_url }}">FAQ</a>
+    <a href="{{ '/contact/' | relative_url }}">Contact</a>
+    <a href="#" class="login-link">Log in</a>
+    <a href="{{ '/book-demo/' | relative_url }}" class="btn btn-ghost">Book a Demo</a>
+    <a href="{{ '/platform/' | relative_url }}" class="btn btn-primary">See the Platform</a>
+  </div>
+</header>
